@@ -14,12 +14,14 @@ namespace AudioBand.Test
         [Fact]
         public void CurrentSettings_RepairsNullsWithoutChangingProfileIdentity()
         {
-            var settings = new SettingsV4 { Profiles = new List<UserProfile> { new UserProfile { Name = "Saved" } } };
+            var settings = new SettingsV4 { Profiles = new List<UserProfile> { new UserProfile { Name = "Saved", CustomLabels = new List<CustomLabel> { new CustomLabel() } } } };
             var copy = settings.Adapt<SettingsV4>(new CurrentSettingsProfile());
             Assert.Equal("Saved", copy.Profiles[0].Name);
             Assert.NotSame(settings.Profiles[0], copy.Profiles[0]);
             Assert.NotNull(copy.Profiles[0].AlbumArt);
             Assert.NotNull(copy.Profiles[0].CustomLabels);
+            Assert.NotSame(settings.Profiles[0].CustomLabels, copy.Profiles[0].CustomLabels);
+            Assert.Same(settings.Profiles[0].CustomLabels[0], copy.Profiles[0].CustomLabels[0]);
             Assert.NotNull(copy.Profiles[0].VolumeButton);
             Assert.Empty(new SettingsV4().Adapt<SettingsV4>(new CurrentSettingsProfile()).Profiles);
         }

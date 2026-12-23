@@ -16,6 +16,12 @@ namespace AudioBand.Settings.MappingProfiles
         {
             Default.AddDestinationTransform(DestinationTransform.EmptyCollectionIfNull);
             Default.ShallowCopyForSameType(true);
+            NewConfig<AudioBand.Models.CustomLabel, AudioBand.Models.CustomLabel>().MapWith(source => source);
+            NewConfig<AudioBand.Models.AudioSourceSettings, AudioBand.Models.AudioSourceSettings>().MapWith(source => source);
+            NewConfig<AudioBand.Models.AudioSourceSetting, AudioBand.Models.AudioSourceSetting>().MapWith(source => source);
+            NewConfig<System.Collections.Generic.List<AudioBand.Models.CustomLabel>, System.Collections.Generic.List<AudioBand.Models.CustomLabel>>().ShallowCopyForSameType(false);
+            NewConfig<System.Collections.Generic.List<AudioBand.Models.AudioSourceSettings>, System.Collections.Generic.List<AudioBand.Models.AudioSourceSettings>>().ShallowCopyForSameType(false);
+            NewConfig<System.Collections.Generic.List<AudioBand.Models.AudioSourceSetting>, System.Collections.Generic.List<AudioBand.Models.AudioSourceSetting>>().ShallowCopyForSameType(false);
             NewConfig<UserProfile, ProfileV3>()
                 .Map(dest => dest.AlbumArtPopupSettings, src => src.AlbumArtPopup)
                 .Map(dest => dest.AlbumArtSettings, src => src.AlbumArt)
