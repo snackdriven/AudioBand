@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const portfolio = false;
 const workflow = fs.readFileSync(path.join(__dirname, '../workflows/release-conventions.yml'), 'utf8');
-const script = workflow.split('          script: |\n')[1].split('  release-policy:')[0]
+const script = workflow.split('          script: |\n')[1].split(/\n(?=\S| {1,10}\S)/)[0]
   .split('\n').map(line => line.slice(12)).join('\n');
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const normalize = new AsyncFunction('github', 'context', 'core', script);

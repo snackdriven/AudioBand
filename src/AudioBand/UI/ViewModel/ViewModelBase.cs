@@ -5,7 +5,7 @@ using System.Windows.Input;
 using AudioBand.Commands;
 using AudioBand.Logging;
 using AudioBand.Messages;
-using AutoMapper;
+using Mapster;
 using NLog;
 
 namespace AudioBand.UI
@@ -16,7 +16,7 @@ namespace AudioBand.UI
     /// </summary>
     public abstract class ViewModelBase : ValidatingViewModelBase, IEditableObject, IResettableObject
     {
-        private readonly Dictionary<Type, MapperConfiguration> _mapperCache = new Dictionary<Type, MapperConfiguration>();
+        private readonly Dictionary<Type, TypeAdapterConfig> _mapperCache = new Dictionary<Type, TypeAdapterConfig>();
         private readonly HashSet<string> _trackedProperties = new HashSet<string>();
         private bool _isEditing;
 
@@ -192,10 +192,14 @@ namespace AudioBand.UI
         {
             if (!_mapperCache.ContainsKey(typeof(T)))
             {
-                _mapperCache.Add(typeof(T), new MapperConfiguration(cfg => cfg.CreateMap<T, T>()));
+                var config = new TypeAdapterConfig();
+                config.Default.ShallowCopyForSameType(true);
+                config.Default.AddDestinationTransform(DestinationTransform.EmptyCollectionIfNull);
+                config.NewConfig<T, T>();
+                _mapperCache.Add(typeof(T), config);
             }
 
-            _mapperCache[typeof(T)].CreateMapper().Map<T, T>(objectFrom, objectTo);
+            objectFrom.Adapt(objectTo, _mapperCache[typeof(T)]);
         }
 
         /// <inheritdoc />

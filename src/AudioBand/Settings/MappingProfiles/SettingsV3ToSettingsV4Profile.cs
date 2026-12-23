@@ -1,7 +1,7 @@
 ﻿using AudioBand.Models;
 using AudioBand.Settings.Models.V3;
 using AudioBand.Settings.Models.V4;
-using AutoMapper;
+using Mapster;
 using System.Collections.Generic;
 
 namespace AudioBand.Settings.MappingProfiles
@@ -9,34 +9,36 @@ namespace AudioBand.Settings.MappingProfiles
     /// <summary>
     /// Mapping profile that maps from version 3 settings to version 4 settings.
     /// </summary>
-    public class SettingsV3ToSettingsV4Profile : Profile
+    public class SettingsV3ToSettingsV4Profile : TypeAdapterConfig
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SettingsV3ToSettingsV4Profile"/> class.
         /// </summary>
         public SettingsV3ToSettingsV4Profile()
         {
-            CreateMap<SettingsV3, SettingsV4>()
-                .ForMember(dest => dest.AudioSource, opt => opt.MapFrom(src => src.AudioSource))
-                .ForMember(dest => dest.CurrentProfileName, opt => opt.MapFrom(src => src.CurrentProfileName))
-                .ForMember(dest => dest.AudioSourceSettings, opt => opt.MapFrom(src => src.AudioSourceSettings))
-                .ForMember(dest => dest.AudioBandSettings, opt => opt.MapFrom(src => new AudioBandSettings()))
-                .ForMember(dest => dest.Profiles, opt => opt.MapFrom(src => src.Profiles));
-            CreateMap<KeyValuePair<string, ProfileV3>, UserProfile>()
-                .ForMember(dest => dest.Version, opt => opt.MapFrom(src => "v0.0.1"))
-                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Key))
-                .ForMember(dest => dest.AlbumArtPopup, opt => opt.MapFrom(src => src.Value.AlbumArtPopupSettings))
-                .ForMember(dest => dest.AlbumArt, opt => opt.MapFrom(src => src.Value.AlbumArtSettings))
-                .ForMember(dest => dest.CustomLabels, opt => opt.MapFrom(src => src.Value.CustomLabelSettings))
-                .ForMember(dest => dest.GeneralSettings, opt => opt.MapFrom(src => src.Value.GeneralSettings))
-                .ForMember(dest => dest.NextButton, opt => opt.MapFrom(src => src.Value.NextButtonSettings))
-                .ForMember(dest => dest.PlayPauseButton, opt => opt.MapFrom(src => src.Value.PlayPauseButtonSettings))
-                .ForMember(dest => dest.PreviousButton, opt => opt.MapFrom(src => src.Value.PreviousButtonSettings))
-                .ForMember(dest => dest.ProgressBar, opt => opt.MapFrom(src => src.Value.ProgressBarSettings))
-                .ForMember(dest => dest.RepeatModeButton, opt => opt.MapFrom(src => src.Value.RepeatModeButtonSettings))
-                .ForMember(dest => dest.ShuffleModeButton, opt => opt.MapFrom(src => src.Value.ShuffleModeButtonSettings))
-                .ForMember(dest => dest.VolumeButton, opt => opt.MapFrom(src => new VolumeButton()))
-                .ForMember(dest => dest.LikeButton, opt => opt.MapFrom(src => new LikeButton()));
+            Default.AddDestinationTransform(DestinationTransform.EmptyCollectionIfNull);
+            Default.ShallowCopyForSameType(true);
+            NewConfig<SettingsV3, SettingsV4>()
+                .Map(dest => dest.AudioSource, src => src.AudioSource)
+                .Map(dest => dest.CurrentProfileName, src => src.CurrentProfileName)
+                .Map(dest => dest.AudioSourceSettings, src => src.AudioSourceSettings)
+                .Map(dest => dest.AudioBandSettings, src => new AudioBandSettings())
+                .Map(dest => dest.Profiles, src => src.Profiles);
+            NewConfig<KeyValuePair<string, ProfileV3>, UserProfile>()
+                .Map(dest => dest.Version, src => "v0.0.1")
+                .Map(dest => dest.Name, src => src.Key)
+                .Map(dest => dest.AlbumArtPopup, src => src.Value.AlbumArtPopupSettings)
+                .Map(dest => dest.AlbumArt, src => src.Value.AlbumArtSettings)
+                .Map(dest => dest.CustomLabels, src => src.Value.CustomLabelSettings)
+                .Map(dest => dest.GeneralSettings, src => src.Value.GeneralSettings)
+                .Map(dest => dest.NextButton, src => src.Value.NextButtonSettings)
+                .Map(dest => dest.PlayPauseButton, src => src.Value.PlayPauseButtonSettings)
+                .Map(dest => dest.PreviousButton, src => src.Value.PreviousButtonSettings)
+                .Map(dest => dest.ProgressBar, src => src.Value.ProgressBarSettings)
+                .Map(dest => dest.RepeatModeButton, src => src.Value.RepeatModeButtonSettings)
+                .Map(dest => dest.ShuffleModeButton, src => src.Value.ShuffleModeButtonSettings)
+                .Map(dest => dest.VolumeButton, src => new VolumeButton())
+                .Map(dest => dest.LikeButton, src => new LikeButton());
         }
     }
 }
