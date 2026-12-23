@@ -7,6 +7,10 @@ and numbered releases follow [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Security
+
+- Replaced vulnerable AutoMapper with MIT-licensed Mapster while preserving legacy settings migration and edit/reset behavior.
+
 ## [1.2.6] - 2026-10-21
 
 ### Added
